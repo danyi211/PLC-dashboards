@@ -1,0 +1,18 @@
+services:
+  grafana:
+    image: grafana/grafana-enterprise
+    container_name: grafana-plc
+    restart: unless-stopped
+    environment:
+      - GF_PLUGINS_PREINSTALL=grafana-clock-panel
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_USER}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
+    ports:
+      - "3001:3000"
+    volumes:
+      - grafana_storage:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+
+volumes:
+  grafana_storage:

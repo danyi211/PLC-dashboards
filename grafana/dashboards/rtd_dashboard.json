@@ -1,0 +1,45 @@
+{
+  "title": "PLC RTD Temperatures",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "All RTD Temperatures",
+      "datasource": { "type": "postgres", "uid": "plc-postgres" },
+      "gridPos": { "h": 12, "w": 24, "x": 0, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "celsius" } },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT measured_at AS \"time\", sensor_id AS metric, value FROM measurement WHERE $__timeFilter(measured_at) AND sensor_id LIKE 'RTD-%' ORDER BY measured_at"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Latest RTD Readings",
+      "datasource": { "type": "postgres", "uid": "plc-postgres" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 12 },
+      "fieldConfig": { "defaults": { "unit": "celsius" } },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value_and_name"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT measured_at AS \"time\", sensor_id AS metric, value FROM measurement WHERE $__timeFilter(measured_at) AND sensor_id LIKE 'RTD-%' ORDER BY measured_at"
+        }
+      ]
+    }
+  ]
+}

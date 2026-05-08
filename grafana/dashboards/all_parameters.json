@@ -1,0 +1,41 @@
+{
+  "title": "PLC All Parameters",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "All Sensors",
+      "datasource": { "type": "postgres", "uid": "plc-postgres" },
+      "gridPos": { "h": 18, "w": 24, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "showPoints": "never"
+          }
+        }
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": ["last", "min", "max"]
+        },
+        "tooltip": { "mode": "multi", "sort": "none" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawSql": "SELECT measured_at AS \"time\", sensor_id AS metric, value FROM measurement WHERE $__timeFilter(measured_at) ORDER BY measured_at"
+        }
+      ]
+    }
+  ]
+}
